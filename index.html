@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Placita - Librería & Papelería</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --violeta: #8352FF;
+            --violeta-claro: #A480FF;
+            --celeste: #00D2FF;
+            --amarillo: #E6FA00;
+            --naranja: #FFA200;
+            --bg-main: #F8F7FC;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #F1EFFA;
+            --texto: #232033;
+            --texto-sec: #65627A;
+            --borde: #E3DFF2;
+            --sombra: 0 10px 25px rgba(131, 82, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* HEADER / NAVBAR UNIFICADO */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--borde);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.85rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background-color: var(--violeta);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            box-shadow: 0 4px 15px rgba(131, 82, 255, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--violeta);
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--violeta-claro);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.6rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-sec);
+            font-weight: 700;
+            transition: color 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--violeta);
+        }
+
+        .nav-tab-link {
+            background-color: var(--violeta);
+            color: #FFF !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .nav-tab-link:hover {
+            background-color: #6C38F0;
+            transform: translateY(-2px);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--violeta) 0%, #9E77FF 100%);
+            color: #FFFFFF;
+            padding: 4.5rem 1.5rem 3.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-rainbow {
+            width: 118px;
+            margin: 0 auto 1.2rem;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 14px;
+            border-radius: 26px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 2px;
+            color: #FFFFFF;
+        }
+
+        .hero h1 span {
+            color: var(--amarillo);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.94);
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--amarillo);
+            color: #232033;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background-color: #f2ff4d;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            background-color: #FFFFFF;
+            color: var(--violeta);
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--violeta);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--texto-sec);
+            margin-bottom: 2.5rem;
+        }
+
+        /* RUBROS */
+        .rubros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .rubro-card {
+            background: var(--bg-card);
+            border: 1px solid var(--borde);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--texto);
+            transition: transform 0.25s, border-color 0.25s;
+            box-shadow: var(--sombra);
+        }
+
+        .rubro-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--violeta);
+        }
+
+        .rubro-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .rubro-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+            color: #0099CC;
+        }
+
+        .rubro-card:nth-child(2) h3 { color: #B89B00; }
+        .rubro-card:nth-child(3) h3 { color: #D98200; }
+        .rubro-card:nth-child(4) h3 { color: var(--violeta); }
+
+        .rubro-card p {
+            font-size: 0.95rem;
+            color: var(--texto-sec);
+        }
+
+        /* UBICACIÓN */
+        .location-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--borde);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--sombra);
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .location-details h3 {
+            font-size: 1.9rem;
+            color: var(--violeta);
+            margin-bottom: 0.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .info-icon {
+            background: var(--bg-elevated);
+            border: 1px solid var(--borde);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-item span {
+            color: var(--texto-sec);
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 330px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid var(--borde);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FOOTER UNIFICADO */
+        footer {
+            background-color: var(--violeta);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        /* BOTÓN FLOTANTE DE WHATSAPP */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 64px;
+            height: 64px;
+            background-color: #25D366;
+            color: #FFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+            z-index: 999;
+            transition: transform 0.25s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .location-section {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-hide-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo-box">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 120 90" width="100%" height="100%">
+                        <path d="M 15 75 A 45 45 0 0 1 105 75" fill="none" stroke="#00D2FF" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M 30 75 A 30 30 0 0 1 90 75" fill="none" stroke="#E6FA00" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M 45 75 A 15 15 0 0 1 75 75" fill="none" stroke="#FFA200" stroke-width="11" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text"><span>•</span> LA PLACITA <span>•</span></span>
+            </a>
+
+            <nav>
+                <ul>
+                    <li class="nav-hide-mobile"><a href="index.html" class="active">Inicio</a></li>
+                    <li class="nav-hide-mobile"><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="catalogo.html" target="_blank" rel="noopener noreferrer" class="nav-tab-link">Catálogo ↗</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-rainbow">
+                <svg viewBox="0 0 120 90" width="100%" height="100%">
+                    <path d="M 15 75 A 45 45 0 0 1 105 75" fill="none" stroke="#00D2FF" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 30 75 A 30 30 0 0 1 90 75" fill="none" stroke="#E6FA00" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M 45 75 A 15 15 0 0 1 75 75" fill="none" stroke="#FFA200" stroke-width="11" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <h1><span>•</span> LA PLACITA <span>•</span></h1>
+            <p>Librería escolar, artística, comercial, fotocopias y regalería. Todo lo que buscás en un solo lugar.</p>
+            <div class="hero-btns">
+                <a href="catalogo.html" target="_blank" rel="noopener noreferrer" class="btn-primary">Ir al Catálogo</a>
+                <a href="#ubicacion" class="btn-outline">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RUBROS Y UBICACIÓN -->
+    <main class="container">
+        <h2 class="section-title">¿Qué encontrás en La Placita?</h2>
+        <p class="section-subtitle">Tocá cualquier rubro para abrir el catálogo en una nueva pestaña</p>
+
+        <div class="rubros-grid">
+            <a href="catalogo.html?cat=Escolar" target="_blank" rel="noopener noreferrer" class="rubro-card">
+                <span class="rubro-icon">🎒</span>
+                <h3>Escolar</h3>
+                <p>Cuadernos, carpetas, mochilas, cartucheras y listas escolares completas.</p>
+            </a>
+            <a href="catalogo.html?cat=Artística" target="_blank" rel="noopener noreferrer" class="rubro-card">
+                <span class="rubro-icon">🎨</span>
+                <h3>Artística</h3>
+                <p>Marcadores, acrílicos, pinceles, bastidores y papeles especiales.</p>
+            </a>
+            <a href="catalogo.html?cat=Oficina" target="_blank" rel="noopener noreferrer" class="rubro-card">
+                <span class="rubro-icon">📎</span>
+                <h3>Oficina</h3>
+                <p>Resmas, abrochadoras, folios, biblioratos e insumos comerciales.</p>
+            </a>
+            <a href="catalogo.html?cat=Regalería" target="_blank" rel="noopener noreferrer" class="rubro-card">
+                <span class="rubro-icon">🎁</span>
+                <h3>Regalería & Copias</h3>
+                <p>Detalles originales, impresiones, plastificados y anillados en el acto.</p>
+            </a>
+        </div>
+
+        <!-- UBICACIÓN -->
+        <section class="location-section" id="ubicacion">
+            <div class="location-details">
+                <h3>📍 ¿Dónde estamos?</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--texto-sec);">Vení a visitarnos o hacé tu pedido por WhatsApp para retirar sin demoras.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">🏪</div>
+                    <div>
+                        <strong>Dirección:</strong><br>
+                        <span>Completar con tu calle y número, Barrio / Ciudad</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🕒</div>
+                    <div>
+                        <strong>Horarios de atención:</strong><br>
+                        <span>Lunes a Viernes: 9:00 a 13:00 y 17:00 a 20:30 hs<br>Sábados: 9:30 a 13:30 hs</span>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🖨️</div>
+                    <div>
+                        <strong>Servicios rápidos:</strong><br>
+                        <span>Impresiones color/blanco y negro, fotocopias y anillados.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <!-- REEMPLAZAR ESTE IFRAME CON EL DE TU UBICACIÓN EN GOOGLE MAPS -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d53608.97211622059!2d-68.89353865!3d-32.8833352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x967e093ec45179bf%3A0x205a78f6d20efa3a!2sMendoza%2C%20Capital%2C%20Mendoza!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p class="brand-font" style="font-size: 1.3rem; color: #FFFFFF; margin-bottom: 0.3rem;">• LA PLACITA •</p>
+        <p style="font-size: 0.9rem; opacity: 0.9;">Librería & Papelería - Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/5492610000000?text=Hola%20La%20Placita!%20Quería%20hacerles%20una%20consulta." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       title="Escribinos por WhatsApp">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
