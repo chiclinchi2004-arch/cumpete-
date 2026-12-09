@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catálogo | La Placita Librería</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -33,14 +30,14 @@
         html, body {
             max-width: 100%;
             overflow-x: hidden;
-            font-family: 'Nunito', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             background-color: var(--bg-main);
             color: var(--texto);
             line-height: 1.6;
         }
 
         h1, h2, h3, .brand-font {
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
         }
 
         /* HEADER / NAVBAR */
@@ -85,7 +82,7 @@
         }
 
         .logo-text {
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1.35rem;
             font-weight: 700;
             color: var(--violeta);
@@ -143,7 +140,7 @@
             border: 1px solid #D5E800;
             padding: 0.45rem 0.95rem;
             border-radius: 50px;
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-weight: 600;
             font-size: 0.92rem;
             cursor: pointer;
@@ -354,7 +351,7 @@
         }
 
         .product-price {
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1.25rem;
             font-weight: 700;
             color: var(--violeta);
@@ -459,7 +456,7 @@
         }
 
         .cart-item-info h4 {
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1rem;
             color: var(--texto);
             word-break: break-word;
@@ -499,7 +496,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1.2rem;
             margin-bottom: 0.85rem;
         }
@@ -516,7 +513,7 @@
             border: none;
             padding: 0.85rem;
             border-radius: 14px;
-            font-family: 'Fredoka', sans-serif;
+            font-family: Arial, Helvetica, sans-serif;
             font-size: 1.05rem;
             font-weight: 600;
             cursor: pointer;
@@ -798,6 +795,228 @@
                 font-size: 0.8rem;
             }
         }
+
+        /* =====================================================
+           ANIMACIONES
+           ===================================================== */
+
+        /* ---- Logo: destello que barre + estrellitas brillantes ---- */
+        .logo-icon, .hero-rainbow { position: relative; }
+
+        .logo-icon::after,
+        .hero-rainbow::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.65) 50%, transparent 65%);
+            background-size: 250% 100%;
+            background-position: 150% 0;
+            animation: logo-shine 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: #FFFFFF;
+            clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+            animation: twinkle 2.8s ease-in-out infinite;
+        }
+        .sparkle.s1 { top: -5px;  right: -5px; animation-delay: 0s; }
+        .sparkle.s2 { bottom: 4px; left: -6px;  width: 8px; height: 8px; background: var(--amarillo); animation-delay: 0.9s; }
+        .sparkle.s3 { top: 3px;   left: 9px;   width: 7px; height: 7px; background: var(--celeste); animation-delay: 1.8s; }
+
+        .hero-rainbow .sparkle { width: 20px; height: 20px; }
+        .hero-rainbow .sparkle.s1 { top: -9px; right: -9px; }
+        .hero-rainbow .sparkle.s2 { bottom: 10px; left: -11px; width: 15px; height: 15px; }
+        .hero-rainbow .sparkle.s3 { top: 8px; left: 16px; width: 12px; height: 12px; }
+
+        .hero-rainbow { animation: float-soft 4.5s ease-in-out infinite; }
+        .logo-box:hover .logo-icon { animation: logo-wiggle 0.6s ease; }
+
+        @keyframes logo-shine {
+            0%        { background-position: 150% 0; }
+            45%, 100% { background-position: -50% 0; }
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+            50%      { opacity: 1; transform: scale(1)   rotate(90deg); }
+        }
+        @keyframes float-soft {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-6px); }
+        }
+        @keyframes logo-wiggle {
+            0%, 100% { transform: rotate(0); }
+            25%      { transform: rotate(-8deg) scale(1.06); }
+            60%      { transform: rotate(7deg) scale(1.06); }
+        }
+
+        /* ---- Botón flotante de WhatsApp: pulso + ondas + sacudida ---- */
+        .whatsapp-float {
+            animation: wa-pop 0.6s cubic-bezier(.2,1.4,.4,1) 0.8s both;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .whatsapp-float::before,
+        .whatsapp-float::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid #25D366;
+            z-index: -1;
+            opacity: 0;
+            pointer-events: none;
+            animation: wa-ring 2.6s ease-out infinite;
+        }
+        .whatsapp-float::after { animation-delay: 1.3s; }
+        .whatsapp-float svg { animation: wa-wiggle 5s ease-in-out 2s infinite; }
+        .whatsapp-float:hover {
+            transform: scale(1.12) rotate(-6deg);
+            box-shadow: 0 8px 26px rgba(37, 211, 102, 0.65);
+        }
+        .whatsapp-float:active { transform: scale(0.94); }
+
+        @keyframes wa-pop {
+            from { opacity: 0; transform: scale(0) rotate(-90deg); }
+            to   { opacity: 1; transform: scale(1) rotate(0); }
+        }
+        @keyframes wa-ring {
+            0%   { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 0;   transform: scale(1.9); }
+        }
+        @keyframes wa-wiggle {
+            0%, 12%, 100% { transform: rotate(0); }
+            3%  { transform: rotate(-16deg); }
+            6%  { transform: rotate(14deg); }
+            9%  { transform: rotate(-10deg); }
+        }
+
+        /* ---- Brillo que cruza los botones ---- */
+        .nav-tab-link, .cart-header-btn, .btn-primary, .btn-add-cart, .btn-checkout-wa {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .nav-tab-link::after, .cart-header-btn::after, .btn-primary::after,
+        .btn-add-cart::after, .btn-checkout-wa::after {
+            content: "";
+            position: absolute;
+            top: 0; bottom: 0;
+            left: -80%;
+            width: 50%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+            animation: btn-shine 4.5s ease-in-out infinite;
+        }
+        .btn-primary::after       { animation-delay: 1s; }
+        .cart-header-btn::after   { animation-delay: 2s; }
+        .btn-checkout-wa::after   { animation-delay: 0.5s; }
+        .btn-add-cart::after      { animation: none; }
+        .btn-add-cart:hover::after { animation: btn-shine-once 0.7s ease; }
+
+        @keyframes btn-shine {
+            0%        { left: -80%; }
+            30%, 100% { left: 140%; }
+        }
+        @keyframes btn-shine-once {
+            from { left: -80%; }
+            to   { left: 140%; }
+        }
+
+        /* ---- Efectos al pasar el mouse / tocar ---- */
+        .btn-primary, .btn-outline, .nav-tab-link, .cart-header-btn,
+        .filter-btn, .btn-add-cart, .btn-checkout-wa, .btn-clear-cart, .qty-btn {
+            transition: transform 0.2s cubic-bezier(.2,1.2,.4,1), background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover  { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,0.22); }
+        .btn-outline:hover  { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+        .btn-primary:active, .btn-outline:active { transform: scale(0.96); }
+
+        .nav-tab-link:active, .cart-header-btn:active, .filter-btn:active,
+        .btn-add-cart:active, .btn-checkout-wa:active, .btn-clear-cart:active, .qty-btn:active {
+            transform: scale(0.93);
+        }
+        .filter-btn:hover, .btn-add-cart:hover { transform: translateY(-2px); }
+        .btn-add-cart:hover { box-shadow: 0 6px 14px rgba(131, 82, 255, 0.35); }
+        .btn-checkout-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45); }
+        .btn-clear-cart:hover, .qty-btn:hover { transform: translateY(-1px); border-color: var(--violeta); color: var(--violeta); }
+
+        .btn-primary { animation: btn-pulse 3s ease-in-out infinite; }
+        @keyframes btn-pulse {
+            0%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,0.15), 0 0 0 0 rgba(230,250,0,0.55); }
+            50%      { box-shadow: 0 6px 18px rgba(0,0,0,0.15), 0 0 0 10px rgba(230,250,0,0); }
+        }
+        .btn-checkout-wa { animation: wa-btn-pulse 2.8s ease-in-out infinite; }
+        @keyframes wa-btn-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.5); }
+            50%      { box-shadow: 0 0 0 9px rgba(37,211,102,0); }
+        }
+
+        /* Íconos de rubros: saltito al pasar el mouse */
+        .rubro-card:hover .rubro-icon { animation: icon-bounce 0.55s ease; }
+        .rubro-card:hover { box-shadow: 0 16px 32px rgba(131, 82, 255, 0.22); }
+        @keyframes icon-bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40%      { transform: translateY(-9px) scale(1.2) rotate(-6deg); }
+            70%      { transform: translateY(0) scale(0.95); }
+        }
+
+        /* Entrada suave de la portada */
+        .hero-content > * { animation: fade-up 0.7s ease both; }
+        .hero-content > *:nth-child(2) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.3s; }
+        .rubro-card { animation: fade-up 0.6s ease both; }
+        .rubro-card:nth-child(2) { animation-delay: 0.08s; }
+        .rubro-card:nth-child(3) { animation-delay: 0.16s; }
+        .rubro-card:nth-child(4) { animation-delay: 0.24s; }
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Respeta a quienes tienen desactivadas las animaciones */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* =====================================================
+           FUENTE ARIAL + PULSO EN LOGOS Y CARTELES
+           ===================================================== */
+        button, input, select, textarea { font-family: Arial, Helvetica, sans-serif; }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.07); }
+        }
+        @keyframes pulso-texto {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 0 rgba(255,255,255,0); }
+            50%      { transform: scale(1.04); text-shadow: 0 0 18px rgba(255,255,255,0.45); }
+        }
+        @keyframes pulso-titulo {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.035); }
+        }
+
+        .logo-icon  { animation: pulso 2.4s ease-in-out infinite; }
+        .logo-text  { display: inline-block; animation: pulso 2.4s ease-in-out 0.3s infinite; transform-origin: left center; }
+        .hero-rainbow { animation: pulso 2.8s ease-in-out infinite; }
+        .hero h1, .page-banner h1 { animation: pulso-texto 2.8s ease-in-out infinite; }
+        .section-title { animation: pulso-titulo 3s ease-in-out infinite; }
+        footer .brand-font { display: inline-block; animation: pulso-texto 3s ease-in-out infinite; }
+        .location-section h3, .location-details h3 { display: inline-block; animation: pulso-titulo 3.2s ease-in-out infinite; transform-origin: left center; }
+        .logo-box:hover .logo-icon { animation: logo-wiggle 0.6s ease; }
     </style>
 </head>
 <body>
@@ -812,6 +1031,7 @@
                         <path d="M 30 75 A 30 30 0 0 1 90 75" fill="none" stroke="#E6FA00" stroke-width="11" stroke-linecap="round"/>
                         <path d="M 45 75 A 15 15 0 0 1 75 75" fill="none" stroke="#FFA200" stroke-width="11" stroke-linecap="round"/>
                     </svg>
+                    <span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span>
                 </div>
                 <span class="logo-text"><span>•</span> LA PLACITA <span>•</span></span>
             </a>
