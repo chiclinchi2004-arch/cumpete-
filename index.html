@@ -623,6 +623,118 @@
         footer .brand-font { display: inline-block; animation: pulso-texto 3s ease-in-out infinite; }
         .location-section h3, .location-details h3 { display: inline-block; animation: pulso-titulo 3.2s ease-in-out infinite; transform-origin: left center; }
         .logo-box:hover .logo-icon { animation: logo-wiggle 0.6s ease; }
+
+        /* =====================================================
+           CATEGORÍAS: ícono animado distinto en cada tarjeta
+           ===================================================== */
+        .rubro-icon { display: block; width: fit-content; margin: 0 auto 0.5rem; position: relative; isolation: isolate; transform-origin: 50% 80%; }
+
+        .rubro-card:nth-child(1) .rubro-icon { animation: cat-hop    2.2s ease-in-out infinite; }
+        .rubro-card:nth-child(2) .rubro-icon { animation: cat-wiggle 2.6s ease-in-out 0.3s infinite; }
+        .rubro-card:nth-child(3) .rubro-icon { animation: cat-swing  2.4s ease-in-out 0.6s infinite; transform-origin: 50% 10%; }
+        .rubro-card:nth-child(4) .rubro-icon { animation: cat-gift   2.8s ease-in-out 0.9s infinite; }
+
+        /* mochila: saltitos */
+        @keyframes cat-hop {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            20%      { transform: translateY(0) scale(1.1, 0.9); }
+            45%      { transform: translateY(-14px) scale(0.95, 1.08); }
+            70%      { transform: translateY(0) scale(1.08, 0.92); }
+            85%      { transform: translateY(-3px) scale(1, 1); }
+        }
+        /* paleta: se mece y gira */
+        @keyframes cat-wiggle {
+            0%, 100% { transform: rotate(0) scale(1); }
+            25%      { transform: rotate(-14deg) scale(1.1); }
+            50%      { transform: rotate(0) scale(1); }
+            75%      { transform: rotate(14deg) scale(1.1); }
+        }
+        /* clip: péndulo */
+        @keyframes cat-swing {
+            0%, 100% { transform: rotate(-16deg); }
+            50%      { transform: rotate(16deg); }
+        }
+        /* regalo: sacudida y salto */
+        @keyframes cat-gift {
+            0%, 55%, 100% { transform: translateY(0) rotate(0) scale(1); }
+            62% { transform: translateY(-10px) rotate(-10deg) scale(1.15); }
+            70% { transform: translateY(0) rotate(9deg) scale(1.05); }
+            78% { transform: translateY(-5px) rotate(-6deg) scale(1.1); }
+            86% { transform: translateY(0) rotate(0) scale(1); }
+        }
+
+        /* halo que late detrás de cada ícono */
+        .rubro-icon::before {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(131, 82, 255, 0.22), transparent 70%);
+            z-index: -1;
+            animation: cat-halo 2.4s ease-in-out infinite;
+        }
+        .rubro-card:nth-child(2) .rubro-icon::before { animation-delay: 0.3s; }
+        .rubro-card:nth-child(3) .rubro-icon::before { animation-delay: 0.6s; }
+        .rubro-card:nth-child(4) .rubro-icon::before { animation-delay: 0.9s; }
+        @keyframes cat-halo {
+            0%, 100% { transform: scale(0.8); opacity: 0.4; }
+            50%      { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* al pasar el mouse: más rápido y más grande */
+        .rubro-card:hover:nth-child(n) .rubro-icon {
+            animation: icon-bounce 0.5s ease infinite;
+        }
+
+        /* =====================================================
+           FONDO QUE CAMBIA DE COLOR: violeta → azul → verde → amarillo
+           ===================================================== */
+        @property --fondo1      { syntax: '<color>'; inherits: true; initial-value: #8352FF; }
+        @property --fondo2      { syntax: '<color>'; inherits: true; initial-value: #9E77FF; }
+        @property --texto-hero  { syntax: '<color>'; inherits: true; initial-value: #FFFFFF; }
+        @property --acento-hero { syntax: '<color>'; inherits: true; initial-value: #E6FA00; }
+        @property --btn-texto   { syntax: '<color>'; inherits: true; initial-value: #232033; }
+
+        .hero, .page-banner {
+            background: linear-gradient(135deg, var(--fondo1) 0%, var(--fondo2) 100%);
+            animation: cambio-fondo 28s ease-in-out infinite;
+        }
+
+        /* textos y detalles se adaptan para leerse bien sobre cada color */
+        .hero h1, .page-banner h1, .hero p, .page-banner p { color: var(--texto-hero); }
+        .hero h1 span, .page-banner h1 span { color: var(--acento-hero); }
+        .hero .btn-primary { background-color: var(--acento-hero); color: var(--btn-texto); }
+        .hero .btn-primary:hover { background-color: var(--acento-hero); filter: brightness(1.12); }
+        .hero .btn-outline { color: var(--texto-hero); border-color: var(--texto-hero); }
+        .hero .btn-outline:hover { color: var(--violeta); border-color: #FFFFFF; }
+
+        @keyframes cambio-fondo {
+            /* violeta */
+            0%, 12% {
+                --fondo1: #8352FF; --fondo2: #9E77FF;
+                --texto-hero: #FFFFFF; --acento-hero: #E6FA00; --btn-texto: #232033;
+            }
+            /* azul */
+            25%, 37% {
+                --fondo1: #1E6BFF; --fondo2: #4FA3FF;
+                --texto-hero: #FFFFFF; --acento-hero: #E6FA00; --btn-texto: #232033;
+            }
+            /* verde */
+            50%, 62% {
+                --fondo1: #0E9F5A; --fondo2: #3DCB82;
+                --texto-hero: #FFFFFF; --acento-hero: #E6FA00; --btn-texto: #232033;
+            }
+            /* amarillo (texto oscuro para que se lea) */
+            75%, 87% {
+                --fondo1: #FFC800; --fondo2: #FFE45C;
+                --texto-hero: #232033; --acento-hero: #8352FF; --btn-texto: #FFFFFF;
+            }
+            /* vuelve al violeta */
+            100% {
+                --fondo1: #8352FF; --fondo2: #9E77FF;
+                --texto-hero: #FFFFFF; --acento-hero: #E6FA00; --btn-texto: #232033;
+            }
+        }
     </style>
 </head>
 <body>
