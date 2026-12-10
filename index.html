@@ -738,6 +738,24 @@
 
         /* Letras de "La Placita" quietas (el logo mantiene sus animaciones) */
         .logo-text, .hero h1, .page-banner h1, footer .brand-font { animation: none; }
+
+        /* Botón "Ir al Catálogo": violeta fijo (borde blanco para que se vea sobre el fondo violeta) */
+        .hero .btn-primary {
+            background-color: #6A3DE8;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            padding: 0.75rem 1.85rem;
+            animation: btn-pulse-violeta 3s ease-in-out infinite;
+        }
+        .hero .btn-primary:hover {
+            background-color: #5B2FD6;
+            color: #FFFFFF;
+            filter: none;
+        }
+        @keyframes btn-pulse-violeta {
+            0%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,0.18), 0 0 0 0 rgba(255,255,255,0.55); }
+            50%      { box-shadow: 0 6px 18px rgba(0,0,0,0.18), 0 0 0 10px rgba(255,255,255,0); }
+        }
     </style>
 </head>
 <body>
@@ -864,7 +882,7 @@
     </footer>
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-    <a href="https://wa.me/5492610000000?text=Hola%20La%20Placita!%20Quería%20hacerles%20una%20consulta." 
+    <a href="https://wa.me/5492615699679?text=Hola%20La%20Placita!%20Quería%20hacerles%20una%20consulta." 
        class="whatsapp-float" 
        target="_blank" 
        rel="noopener noreferrer"

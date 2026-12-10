@@ -1114,6 +1114,12 @@
             font-size: 0.85rem;
             cursor: pointer;
         }
+
+        /* Banner del catálogo: violeta fijo (sin cambio de color) */
+        .page-banner {
+            animation: none;
+            background: linear-gradient(135deg, var(--violeta) 0%, #9E77FF 100%);
+        }
     </style>
 </head>
 <body>
@@ -1199,7 +1205,7 @@
     </footer>
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-    <a href="https://wa.me/5492610000000?text=Hola%20La%20Placita!%20Quería%20hacerles%20una%20consulta%20sobre%20el%20catálogo." 
+    <a href="https://wa.me/5492615699679?text=Hola%20La%20Placita!%20Quería%20hacerles%20una%20consulta%20sobre%20el%20catálogo." 
        id="whatsappFloatBtn"
        class="whatsapp-float" 
        target="_blank" 
@@ -1265,7 +1271,7 @@
     </div>
 
     <script>
-        const NUMERO_WHATSAPP = "5492610000000";
+        const NUMERO_WHATSAPP = "5492615699679";
         const CLAVE_ADMIN = "placita2026";
 
         document.getElementById('whatsappFloatBtn').href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent("¡Hola La Placita! Quería hacerles una consulta sobre el catálogo.")}`;
